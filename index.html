@@ -70,38 +70,38 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-al
 .sign{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;color:var(--ink-soft);margin-bottom:4px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:5;background:var(--ink);color:var(--card-solid);font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.build-petal{display:none!important}}
 
 .layout{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-start;gap:0;transition:gap .9s cubic-bezier(.22,1,.36,1)}
-main{flex:0 1 560px;width:100%;margin:0;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+main{flex:0 1 560px;width:100%;margin:0;transition:border-radius .95s cubic-bezier(.7,0,.2,1)}
 .updates-btn{position:absolute;top:18px;right:18px;z-index:4;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.92),var(--rose-soft));color:var(--rose-deep);font:800 13px Nunito,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;box-shadow:0 8px 22px rgba(150,70,95,.18);transition:.25s}
 .updates-btn:hover{transform:translateY(-2px) scale(1.03)}
-.updates-panel{flex:0 0 0;width:0;opacity:0;overflow:hidden;transform:translateX(70px) scale(.96);transform-origin:left center;transition:flex-basis .9s cubic-bezier(.22,1,.36,1),width .9s cubic-bezier(.22,1,.36,1),opacity .55s ease .15s,transform .9s cubic-bezier(.22,1,.36,1);background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:0 32px 32px 0;box-shadow:var(--shadow);max-height:calc(100dvh - 70px);position:sticky;top:28px}
+.updates-panel{flex:0 0 0;width:0;visibility:hidden;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 58%,rgba(0,0,0,.55) 78%,transparent 96%);mask-image:linear-gradient(90deg,#000 58%,rgba(0,0,0,.55) 78%,transparent 96%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0% 100%;mask-size:0% 100%;transition:flex-basis .95s cubic-bezier(.7,0,.2,1),width .95s cubic-bezier(.7,0,.2,1),-webkit-mask-size .95s cubic-bezier(.7,0,.2,1),mask-size .95s cubic-bezier(.7,0,.2,1),visibility 0s linear .95s;background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:0 32px 32px 0;box-shadow:var(--shadow);max-height:calc(100dvh - 70px);position:sticky;top:28px}
 body.updates-open .layout{gap:0}
 body.updates-open main{border-radius:32px 0 0 32px}
 .updates-panel{margin-left:-1px}
 body.updates-open main{transform:none}
-body.updates-open .updates-panel{flex-basis:min(430px,92vw);width:min(430px,92vw);opacity:1;transform:none;animation:panelWave 1.15s cubic-bezier(.22,1,.36,1) both}
-@keyframes panelWave{0%{clip-path:polygon(0 0,0 0,6% 12%,0 25%,6% 38%,0 50%,6% 63%,0 75%,6% 88%,0 100%)}55%{clip-path:polygon(0 0,72% 0,80% 12%,72% 25%,80% 38%,72% 50%,80% 63%,72% 75%,80% 88%,72% 100%,0 100%)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-.build-petal{position:absolute;width:16px;height:16px;background:#f2a9bf;border-radius:90% 4px 90% 4px;opacity:0;pointer-events:none;z-index:7;animation:petalBuild 1.1s ease-out both}
-@keyframes petalBuild{0%{opacity:0;transform:translate(-140px,60px) rotate(-120deg) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(0,0) rotate(30deg) scale(1.15)}}
-body.updates-closing .updates-panel{animation:panelDissolve .95s cubic-bezier(.22,1,.36,1) both}
-@keyframes panelDissolve{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}100%{clip-path:polygon(0 0,0 0,6% 12%,0 25%,6% 38%,0 50%,6% 63%,0 75%,6% 88%,0 100%);opacity:.15}}
-.build-petal.out{animation:petalOut 1s ease-in both}
-@keyframes petalOut{0%{opacity:0;transform:translate(0,0) rotate(0) scale(1)}25%{opacity:1}100%{opacity:0;transform:translate(150px,-70px) rotate(160deg) scale(.4)}}
-.updates-inner{padding:30px 26px;overflow-y:auto;max-height:calc(100dvh - 70px);scrollbar-width:thin}
+body.updates-open .updates-panel{flex-basis:min(430px,92vw);width:min(430px,92vw);visibility:visible;pointer-events:auto;-webkit-mask-size:175% 100%;mask-size:175% 100%;transition:flex-basis .95s cubic-bezier(.7,0,.2,1),width .95s cubic-bezier(.7,0,.2,1),-webkit-mask-size .95s cubic-bezier(.7,0,.2,1),mask-size .95s cubic-bezier(.7,0,.2,1),visibility 0s}
+/* Materializzazione del pannello: fronte morbido sinistra-destra tramite mask-size */
+.build-petal{position:fixed;left:0;top:0;width:16px;height:16px;background:#f2a9bf;border-radius:90% 4px 90% 4px;opacity:0;pointer-events:none;z-index:7;will-change:transform,opacity}
+/* Raffica aggiuntiva: traiettorie verso destra via Web Animations in spawnPetals() */
+/* Chiusura: mask-size torna a 0 con la stessa transizione (sfumatura laterale inversa) */
+ 
+ 
+ 
+.updates-inner{width:min(430px,92vw);padding:30px 26px;overflow-y:auto;max-height:calc(100dvh - 70px);scrollbar-width:thin}
 .updates-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
 .updates-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;margin:0}
 .close-updates{border:0;width:38px;height:38px;border-radius:50%;background:var(--rose-soft);color:var(--rose-deep);font-size:20px;font-weight:900;cursor:pointer;transition:.25s}
 .close-updates:hover{transform:rotate(90deg) scale(1.08)}
-@media(max-width:980px){.layout{display:block}body.updates-open main{transform:none;border-radius:32px}.updates-panel{position:fixed;z-index:6;top:0;right:0;bottom:0;width:min(430px,94vw);max-height:none;border-radius:28px 0 0 28px;transform:translateX(105%);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .5s}body.updates-open .updates-panel{width:min(430px,94vw);transform:none;animation:panelWave 1s cubic-bezier(.22,1,.36,1) both}.updates-inner{max-height:100dvh;padding-top:calc(26px + env(safe-area-inset-top))}}
+@media(max-width:980px){.layout{display:block}body.updates-open main{transform:none;border-radius:32px}.updates-panel{position:fixed;z-index:6;top:0;right:0;bottom:0;width:min(430px,94vw);max-height:none;border-radius:28px 0 0 28px;transition:-webkit-mask-size .95s cubic-bezier(.7,0,.2,1),mask-size .95s cubic-bezier(.7,0,.2,1),visibility 0s linear .95s}body.updates-open .updates-panel{width:min(430px,94vw);visibility:visible;pointer-events:auto;-webkit-mask-size:175% 100%;mask-size:175% 100%;transition:-webkit-mask-size .95s cubic-bezier(.7,0,.2,1),mask-size .95s cubic-bezier(.7,0,.2,1),visibility 0s}.updates-inner{width:min(430px,94vw);max-height:100dvh;padding-top:calc(26px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
 <canvas id="petals" aria-hidden="true"></canvas>
 <div class="layout">
 <main>
-<button class="updates-btn" id="open-updates" type="button">Aggiornamenti</button>
+<button class="updates-btn" id="open-updates" type="button" aria-expanded="false" aria-controls="updates-panel">Aggiornamenti</button>
 <header class="profile">
 <div class="avatar-wrap"><img class="avatar" src="assets/hina-profile.jpg" alt="Hina Mori, sorridente in un caffè"><span class="flower">🌸</span></div>
 <h1>Hina Mori</h1>
@@ -146,7 +146,7 @@ body.updates-closing .updates-panel{animation:panelDissolve .95s cubic-bezier(.2
 
 <footer><div class="sign">con affetto, Hina</div>Tutti i miei link, in un posto solo.</footer>
 </main>
-<aside class="updates-panel" id="updates-panel" aria-hidden="true"><div class="updates-inner"><div class="updates-head"><h2>Aggiornamenti</h2><button class="close-updates" id="close-updates" type="button" aria-label="Chiudi aggiornamenti">×</button></div>
+<aside class="updates-panel" id="updates-panel" aria-hidden="true" inert><div class="updates-inner"><div class="updates-head"><h2>Aggiornamenti</h2><button class="close-updates" id="close-updates" type="button" aria-label="Chiudi aggiornamenti">×</button></div>
 <div class="timeline">
 <article class="tl future"><time>Fino al 24 dicembre 2026 · ogni giorno alle 19:45</time><h4>Nuovi capitoli in arrivo<span class="tag">Wattpad</span></h4><p><em>Biglietti sotto i portici</em> continua: un capitolo al giorno, fino al nono, la vigilia di Natale.</p></article>
 <article class="tl"><time>17 dicembre 2026</time><h4>Le canzoni nei capitoli<span class="tag">Wattpad</span></h4><p>Ogni capitolo di <a href="https://www.wattpad.com/story/421506297-biglietti-sotto-i-portici">Biglietti sotto i portici</a> ha ora la sua canzone video allegata, da ascoltare mentre si legge.</p></article>
@@ -172,22 +172,22 @@ document.getElementById('discord').addEventListener('click',async()=>{
 });
 (function(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const c=document.getElementById('petals'),x=c.getContext('2d');let W,H,petals=[];let pointer={x:-9999,y:-9999};addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});addEventListener('pointerdown',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});addEventListener('pointerleave',()=>{pointer.x=-9999;pointer.y=-9999});
+ const c=document.getElementById('petals'),x=c.getContext('2d');let W,H,petals=[],gust=0;let pointer={x:-9999,y:-9999};addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});addEventListener('pointerdown',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});addEventListener('pointerleave',()=>{pointer.x=-9999;pointer.y=-9999});addEventListener('petal-gust',e=>{gust=Math.max(gust,e.detail||24)});
  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
  function resize(){W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.min(26,Math.max(12,Math.floor(W/48)));
-  petals=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,s:5+Math.random()*7,v:.35+Math.random()*.65,sway:Math.random()*6.28,ss:.008+Math.random()*.014,r:Math.random()*6.28,vr:(Math.random()-.5)*.01,a:.35+Math.random()*.4}))}
+  petals=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,s:5+Math.random()*7,v:.35+Math.random()*.65,sway:Math.random()*6.28,ss:.008+Math.random()*.014,r:Math.random()*6.28,vr:(Math.random()-.5)*.01,a:.35+Math.random()*.4,wind:.65+Math.random()*.75,spin:Math.random()<.5?-1:1}))}
  resize();addEventListener('resize',resize);
- function draw(){x.clearRect(0,0,W,H);x.fillStyle=dark?'#eda0b8':'#f2a9bf';
-  for(const p of petals){p.y+=p.v;p.sway+=p.ss;p.x+=Math.sin(p.sway)*.7;p.r+=p.vr;const dx=p.x-pointer.x,dy=p.y-pointer.y,d2=dx*dx+dy*dy;if(d2<19600){const d=Math.sqrt(d2)||1,f=(140-d)/140;p.x+=dx/d*f*7;p.y+=dy/d*f*7;p.r+=f*.08}
-   if(p.y>H+16){p.y=-16;p.x=Math.random()*W} if(p.x>W+16)p.x=-16; if(p.x<-16)p.x=W+16;
+ function draw(){gust*=.962;if(gust<.02)gust=0;x.clearRect(0,0,W,H);x.fillStyle=dark?'#eda0b8':'#f2a9bf';
+  for(const p of petals){p.y+=p.v+Math.sin(p.sway*2.7)*gust*.055;p.sway+=p.ss;p.x+=Math.sin(p.sway)*.7+gust*p.wind;p.r+=p.vr+gust*.006*p.spin;const dx=p.x-pointer.x,dy=p.y-pointer.y,d2=dx*dx+dy*dy;if(d2<19600){const d=Math.sqrt(d2)||1,f=(140-d)/140;p.x+=dx/d*f*7;p.y+=dy/d*f*7;p.r+=f*.08}
+   if(p.y>H+16){p.y=-16;p.x=Math.random()*W} if(p.x>W+16){p.x=-16;if(gust>1)p.y=Math.random()*H} if(p.x<-16)p.x=W+16;
    x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=p.a;x.beginPath();
    x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.9,-p.s*.4,p.s*.7,p.s*.7,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.7,-p.s*.9,-p.s*.4,0,-p.s);x.fill();x.restore()}
   if(!document.hidden)requestAnimationFrame(draw);else setTimeout(()=>requestAnimationFrame(draw),400)}
  requestAnimationFrame(draw);
 })();
-const panel=document.getElementById('updates-panel');
-function spawnPetals(out){const n=innerWidth<720?34:52;for(let i=0;i<n;i++){const d=document.createElement('span');d.className='build-petal'+(out?' out':'');d.style.left=(Math.random()*94)+'%';d.style.top=(Math.random()*94)+'%';const sz=10+Math.random()*16;d.style.width=sz+'px';d.style.height=sz+'px';d.style.animationDelay=(Math.random()*.6)+'s';panel.appendChild(d);setTimeout(()=>d.remove(),2100)}}
-function setUpdates(open){if(open){document.body.classList.remove('updates-closing');document.body.classList.add('updates-open');panel.setAttribute('aria-hidden','false');spawnPetals(false)}else if(document.body.classList.contains('updates-open')){spawnPetals(true);document.body.classList.add('updates-closing');setTimeout(()=>{document.body.classList.remove('updates-open','updates-closing');panel.setAttribute('aria-hidden','true')},950)}}
+const panel=document.getElementById('updates-panel'),openBtn=document.getElementById('open-updates'),reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');let updatesTimer;
+function spawnPetals(out){if(reducedMotion.matches)return;const rect=panel.getBoundingClientRect(),n=innerWidth<720?46:78,colors=['#f2a9bf','#eda0b8','#f7c3d2','#e88ca8'];for(let i=0;i<n;i++){const d=document.createElement('span');d.className='build-petal';const sz=9+Math.random()*16,startX=out?rect.left+Math.random()*Math.max(rect.width,1):rect.left-560+Math.random()*600,startY=rect.height?rect.top+Math.random()*rect.height:Math.random()*innerHeight,dx=Math.max(460,innerWidth-startX)*(.82+Math.random()*.55),dy=(Math.random()-.62)*170,rot=(380+Math.random()*640)*(Math.random()<.85?1:-1),dur=680+Math.random()*440,delay=Math.random()*180;d.style.cssText=`left:${startX}px;top:${startY}px;width:${sz}px;height:${sz}px;background:${colors[i%colors.length]}`;document.body.appendChild(d);d.animate([{transform:'translate3d(0,0,0) rotate(0deg) scale(.55)',opacity:0},{opacity:.95,offset:.12},{transform:`translate3d(${dx*.72}px,${dy*.55-28}px,0) rotate(${rot*.72}deg) scale(1)`,opacity:.9,offset:.72},{transform:`translate3d(${dx}px,${dy}px,0) rotate(${rot}deg) scale(.8)`,opacity:0}],{duration:dur,delay,easing:'cubic-bezier(.22,.61,.21,1)',fill:'backwards'}).onfinish=()=>d.remove();setTimeout(()=>d.remove(),dur+delay+120)}}
+function setUpdates(open){const isOpen=document.body.classList.contains('updates-open');if(open===isOpen)return;clearTimeout(updatesTimer);spawnPetals(!open);if(!reducedMotion.matches)dispatchEvent(new CustomEvent('petal-gust',{detail:open?26:22}));if(open){document.body.classList.remove('updates-closing');document.body.classList.add('updates-open');panel.setAttribute('aria-hidden','false');panel.inert=false;openBtn.setAttribute('aria-expanded','true')}else{const hadFocus=panel.contains(document.activeElement);document.body.classList.remove('updates-open');document.body.classList.add('updates-closing');panel.setAttribute('aria-hidden','true');panel.inert=true;openBtn.setAttribute('aria-expanded','false');if(hadFocus)openBtn.focus();updatesTimer=setTimeout(()=>document.body.classList.remove('updates-closing'),reducedMotion.matches?0:1000)}}
 document.getElementById('open-updates').addEventListener('click',()=>setUpdates(true));
 document.getElementById('close-updates').addEventListener('click',()=>setUpdates(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')setUpdates(false)});
