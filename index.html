@@ -12,7 +12,7 @@
 :root{--bg-1:#fbe9ee;--bg-2:#fdf3e7;--bg-3:#f6d9e2;--card:rgba(255,251,246,.88);--card-solid:#fffaf3;--ink:#4a2b36;--ink-soft:#7c5563;--ink-faint:#a37e8c;--rose:#d96a8b;--rose-deep:#b84a6e;--rose-soft:#f7d3de;--gold:#c99a5b;--line:rgba(184,74,110,.16);--row:rgba(255,255,255,.72);--row-hover:#fff;--arch:rgba(184,74,110,.13);--shadow:0 24px 60px rgba(150,70,95,.20),0 4px 16px rgba(150,70,95,.10)}
 @media(prefers-color-scheme:dark){:root{--bg-1:#2a1620;--bg-2:#1e1118;--bg-3:#3a1d2a;--card:rgba(46,26,36,.90);--card-solid:#2e1a24;--ink:#f6e3e9;--ink-soft:#d3a9b8;--ink-faint:#a97e8f;--rose:#eda0b8;--rose-deep:#f2b7c9;--rose-soft:#4a2736;--gold:#dbb27c;--line:rgba(237,160,184,.18);--row:rgba(255,255,255,.05);--row-hover:rgba(255,255,255,.10);--arch:rgba(237,160,184,.10);--shadow:0 24px 60px rgba(0,0,0,.45)}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;padding:28px 16px calc(40px + env(safe-area-inset-bottom));min-height:100dvh;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:radial-gradient(1100px 600px at 85% -10%,var(--bg-3),transparent 60%),radial-gradient(900px 700px at -10% 30%,var(--bg-3),transparent 55%),linear-gradient(165deg,var(--bg-1),var(--bg-2) 55%,var(--bg-1));background-attachment:fixed}
+body{margin:0;padding:28px 16px calc(40px + env(safe-area-inset-bottom));min-height:100dvh;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(rgba(255,240,244,.55),rgba(255,246,235,.68)),url('assets/background.jpg') center/cover fixed no-repeat}
 @media(min-width:720px){body{padding-top:56px}}
 .arches{position:fixed;top:0;left:0;width:100%;height:190px;z-index:0;pointer-events:none}
 #petals{position:fixed;inset:0;z-index:1;pointer-events:none}
@@ -72,12 +72,31 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-al
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:5;background:var(--ink);color:var(--card-solid);font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.layout{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-start;gap:0;transition:gap .9s cubic-bezier(.22,1,.36,1)}
+main{flex:0 1 560px;width:100%;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.updates-btn{position:absolute;top:18px;right:18px;z-index:4;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.92),var(--rose-soft));color:var(--rose-deep);font:800 13px Nunito,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;box-shadow:0 8px 22px rgba(150,70,95,.18);transition:.25s}
+.updates-btn:hover{transform:translateY(-2px) scale(1.03)}
+.updates-panel{flex:0 0 0;width:0;opacity:0;overflow:hidden;transform:translateX(70px) scale(.96);transform-origin:left center;transition:flex-basis .9s cubic-bezier(.22,1,.36,1),width .9s cubic-bezier(.22,1,.36,1),opacity .55s ease .15s,transform .9s cubic-bezier(.22,1,.36,1);background:linear-gradient(160deg,rgba(255,251,246,.94),rgba(247,211,222,.90));backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);max-height:calc(100dvh - 70px);position:sticky;top:28px}
+body.updates-open .layout{gap:22px}
+body.updates-open main{transform:translateX(-8px)}
+body.updates-open .updates-panel{flex-basis:min(430px,92vw);width:min(430px,92vw);opacity:1;transform:none}
+.updates-inner{padding:30px 26px;overflow-y:auto;max-height:calc(100dvh - 70px);scrollbar-width:thin}
+.updates-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.updates-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;margin:0}
+.close-updates{border:0;width:38px;height:38px;border-radius:50%;background:var(--rose-soft);color:var(--rose-deep);font-size:20px;font-weight:900;cursor:pointer;transition:.25s}
+.close-updates:hover{transform:rotate(90deg) scale(1.08)}
+.wave{height:18px;margin:-6px 0 18px;background:radial-gradient(circle at 10px -4px,transparent 12px,var(--rose-soft) 13px);background-size:28px 18px;opacity:.8;animation:waveMove 3.5s linear infinite}
+@keyframes waveMove{to{background-position-x:56px}}
+@media(max-width:980px){.layout{display:block}body.updates-open main{transform:none}.updates-panel{position:fixed;z-index:6;top:14px;right:14px;bottom:14px;width:min(430px,calc(100vw - 28px));max-height:none;transform:translateX(115%) scale(.98)}body.updates-open .updates-panel{width:min(430px,calc(100vw - 28px));transform:none}.updates-inner{max-height:100%}}
 </style>
 </head>
 <body>
 <svg class="arches" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="var(--arch)" stroke-width="2"><path d="M-40 190 V110 a70 70 0 0 1 140 0 V190"/><path d="M100 190 V110 a70 70 0 0 1 140 0 V190"/><path d="M240 190 V110 a70 70 0 0 1 140 0 V190"/><path d="M380 190 V110 a70 70 0 0 1 140 0 V190"/><path d="M520 190 V110 a70 70 0 0 1 140 0 V190"/><path d="M660 190 V110 a70 70 0 0 1 140 0 V190"/><path d="M800 190 V110 a70 70 0 0 1 140 0 V190"/><path d="M940 190 V110 a70 70 0 0 1 140 0 V190"/><path d="M1080 190 V110 a70 70 0 0 1 140 0 V190"/><path d="M0 38 H1200"/></g></svg>
 <canvas id="petals" aria-hidden="true"></canvas>
+<div class="layout">
 <main>
+<button class="updates-btn" id="open-updates" type="button">Aggiornamenti</button>
 <header class="profile">
 <div class="avatar-wrap"><img class="avatar" src="assets/hina-profile.jpg" alt="Hina Mori, sorridente in un caffè"><span class="flower">🌸</span></div>
 <h1>Hina Mori</h1>
@@ -116,7 +135,13 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-al
 </section>
 
 <section>
-<div class="sec-head"><h2>Aggiornamenti</h2><span class="line"></span><span class="f">✿</span></div>
+<div class="sec-head"><h2>Un pochino di me</h2><span class="line"></span><span class="f">✿</span></div>
+<p class="about">Sogno una casetta a <strong>Bologna</strong>, in via Santo Stefano, sotto i portici: libri, caffè caldi e storie da scrivere piano piano, con le guance un po' rosse.</p>
+</section>
+
+<footer><div class="sign">con affetto, Hina</div>Tutti i miei link, in un posto solo.</footer>
+</main>
+<aside class="updates-panel" id="updates-panel" aria-hidden="true"><div class="updates-inner"><div class="updates-head"><h2>Aggiornamenti</h2><button class="close-updates" id="close-updates" type="button" aria-label="Chiudi aggiornamenti">×</button></div><div class="wave"></div>
 <div class="timeline">
 <article class="tl future"><time>Fino al 24 dicembre 2026 · ogni giorno alle 19:45</time><h4>Nuovi capitoli in arrivo<span class="tag">Wattpad</span></h4><p><em>Biglietti sotto i portici</em> continua: un capitolo al giorno, fino al nono, la vigilia di Natale.</p></article>
 <article class="tl"><time>17 dicembre 2026</time><h4>Le canzoni nei capitoli<span class="tag">Wattpad</span></h4><p>Ogni capitolo di <a href="https://www.wattpad.com/story/421506297-biglietti-sotto-i-portici">Biglietti sotto i portici</a> ha ora la sua canzone video allegata, da ascoltare mentre si legge.</p></article>
@@ -127,15 +152,10 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-al
 <article class="tl"><time>17 dicembre 2026</time><h4>Due nuovi angolini<span class="tag">Pinterest · Goodreads</span></h4><p>Ho aperto <a href="https://it.pinterest.com/hina_mori_rosa/">Pinterest</a> per le atmosfere che amo e <a href="https://www.goodreads.com/hina_mori_rosa">Goodreads</a> per i libri che leggo.</p></article>
 <article class="tl"><time>16 dicembre 2026</time><h4><a href="https://www.wattpad.com/story/421506297-biglietti-sotto-i-portici">Capitolo 1 di <em>Biglietti sotto i portici</em></a><span class="tag">Wattpad</span></h4><p>La mia prima storia è cominciata, sotto i portici di Bologna.</p></article>
 </div>
-</section>
 
-<section>
-<div class="sec-head"><h2>Un pochino di me</h2><span class="line"></span><span class="f">✿</span></div>
-<p class="about">Sogno una casetta a <strong>Bologna</strong>, in via Santo Stefano, sotto i portici: libri, caffè caldi e storie da scrivere piano piano, con le guance un po' rosse.</p>
-</section>
 
-<footer><div class="sign">con affetto, Hina</div>Tutti i miei link, in un posto solo.</footer>
-</main>
+</div></aside>
+</div>
 <div id="toast" role="status"></div>
 <script>
 const toast=document.getElementById('toast');let toastTimer;
@@ -147,19 +167,24 @@ document.getElementById('discord').addEventListener('click',async()=>{
 });
 (function(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const c=document.getElementById('petals'),x=c.getContext('2d');let W,H,petals=[];
+ const c=document.getElementById('petals'),x=c.getContext('2d');let W,H,petals=[];let pointer={x:-9999,y:-9999};addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});addEventListener('pointerdown',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});addEventListener('pointerleave',()=>{pointer.x=-9999;pointer.y=-9999});
  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
  function resize(){W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.min(26,Math.max(12,Math.floor(W/48)));
   petals=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,s:5+Math.random()*7,v:.35+Math.random()*.65,sway:Math.random()*6.28,ss:.008+Math.random()*.014,r:Math.random()*6.28,vr:(Math.random()-.5)*.01,a:.35+Math.random()*.4}))}
  resize();addEventListener('resize',resize);
  function draw(){x.clearRect(0,0,W,H);x.fillStyle=dark?'#eda0b8':'#f2a9bf';
-  for(const p of petals){p.y+=p.v;p.sway+=p.ss;p.x+=Math.sin(p.sway)*.7;p.r+=p.vr;
+  for(const p of petals){p.y+=p.v;p.sway+=p.ss;p.x+=Math.sin(p.sway)*.7;p.r+=p.vr;const dx=p.x-pointer.x,dy=p.y-pointer.y,d2=dx*dx+dy*dy;if(d2<19600){const d=Math.sqrt(d2)||1,f=(140-d)/140;p.x+=dx/d*f*7;p.y+=dy/d*f*7;p.r+=f*.08}
    if(p.y>H+16){p.y=-16;p.x=Math.random()*W} if(p.x>W+16)p.x=-16; if(p.x<-16)p.x=W+16;
    x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=p.a;x.beginPath();
    x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.9,-p.s*.4,p.s*.7,p.s*.7,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.7,-p.s*.9,-p.s*.4,0,-p.s);x.fill();x.restore()}
   if(!document.hidden)requestAnimationFrame(draw);else setTimeout(()=>requestAnimationFrame(draw),400)}
  requestAnimationFrame(draw);
 })();
+const panel=document.getElementById('updates-panel');
+function setUpdates(open){document.body.classList.toggle('updates-open',open);panel.setAttribute('aria-hidden',String(!open))}
+document.getElementById('open-updates').addEventListener('click',()=>setUpdates(true));
+document.getElementById('close-updates').addEventListener('click',()=>setUpdates(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setUpdates(false)});
 </script>
 </body>
 </html>
